@@ -1,0 +1,8 @@
+{
+  "id": "mr-time-003-sakali",
+  "function": "time_of_day",
+  "language": "mr",
+  "utterance": "sakali",
+  "expected": {"outcome": "value", "value": "morning"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. architecture.md's own example."
+}

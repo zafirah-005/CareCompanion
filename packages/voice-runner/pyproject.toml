@@ -1,0 +1,43 @@
+[project]
+name = "voice-runner"
+version = "0.1.0"
+description = "One worker process per live call. Pipecat pipeline, websocket to the carrier."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pipecat-ai[local,silero,sarvam]>=0.0.105",
+    "aiohttp>=3.9",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "providers",
+    "care-api",
+    "dialogue-engine",
+    "content-service",
+    "rules-engine",
+]
+
+# local: LocalAudioTransport (mic/speakers) — needs pyaudio (PortAudio).
+# silero: VADProcessor's SileroVADAnalyzer — needs onnxruntime, not torch.
+# sarvam: Pipecat's native SarvamHttpTTSService — needs the sarvamai SDK.
+#
+# fastapi/uvicorn: the dev-only Twilio harness's answer webhook + media-stream
+# websocket (voice_runner.twilio_server). Pipecat's own FastAPIWebsocketTransport
+# and TwilioFrameSerializer need nothing beyond these — no pipecat extra.
+
+[tool.uv.sources]
+providers = { workspace = true }
+care-api = { workspace = true }
+dialogue-engine = { workspace = true }
+content-service = { workspace = true }
+rules-engine = { workspace = true }
+
+[project.scripts]
+voice-runner = "voice_runner.cli:main"
+voice-runner-call = "voice_runner.twilio_call:main"
+voice-runner-serve = "voice_runner.service:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_runner"]

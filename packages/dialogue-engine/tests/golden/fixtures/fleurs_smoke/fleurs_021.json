@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_021",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "ही जोडपी त्यांच्या बाळासाठी दत्तक घेण्याची योजना बनवण्याचे ठरवू शकतात.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

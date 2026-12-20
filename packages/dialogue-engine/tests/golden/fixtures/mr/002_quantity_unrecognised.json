@@ -1,0 +1,8 @@
+{
+  "id": "mr-quantity-002-out-of-vocabulary",
+  "function": "quantity",
+  "language": "mr",
+  "utterance": "khup sara",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'A lot' has no numeric value — must never be guessed as a quantity."
+}

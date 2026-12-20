@@ -1,0 +1,8 @@
+{
+  "id": "hi-quantity-002-out-of-vocabulary",
+  "function": "quantity",
+  "language": "hi",
+  "utterance": "bahut saari",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'a lot' has no numeric value."
+}

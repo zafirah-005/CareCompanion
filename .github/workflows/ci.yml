@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python — lint, types, tests
+    runs-on: ubuntu-latest
+
+    # care-api's migration tests run against a real database. Roles: `care` is the
+    # owner (Alembic); the migration creates `care_app` for the app connection.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: care
+          POSTGRES_PASSWORD: care
+          POSTGRES_DB: care_companion
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U care -d care_companion"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+
+    env:
+      DATABASE_URL: postgresql+psycopg://care_app:care_app@localhost:5432/care_companion
+      DATABASE_URL_MIGRATIONS: postgresql+psycopg://care:care@localhost:5432/care_companion
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.7"
+          enable-cache: true
+
+      - name: Pin Python
+        run: uv python install 3.12
+
+      - name: Sync workspace
+        run: uv sync --all-packages --frozen
+
+      - name: Ruff (lint)
+        run: uv run ruff check .
+
+      - name: Ruff (format)
+        run: uv run ruff format --check .
+
+      - name: mypy
+        run: >
+          uv run mypy
+          -p care_api -p scheduler -p voice_runner -p dialogue_engine
+          -p rules_engine -p content_service -p notifier -p reporting -p providers
+
+      - name: Guardrail red-team (zero failures permitted)
+        run: uv run pytest -m guardrail -p no:cacheprovider --no-cov
+
+      - name: pytest
+        run: uv run pytest
+
+  dashboard:
+    name: Dashboard — lint, types, tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: tsc
+        run: npm run typecheck
+
+      - name: Vitest
+        run: npm run test -- --run
+
+      - name: Build
+        run: npm run build

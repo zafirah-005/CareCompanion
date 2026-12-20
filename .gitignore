@@ -1,0 +1,44 @@
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+dist/
+build/
+*.egg-info/
+
+node_modules/
+.vite/
+dashboard/dist/
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Never commit recordings, transcripts or anything else with patient speech in it.
+recordings/
+transcripts/
+*.wav
+*.mp3
+*.gsm
+bakeoff-audio/
+
+# scripts/bakeoff's generated output (degraded audio, per-request latency log).
+# Sample recordings under scripts/bakeoff/samples/ are already caught by
+# *.wav/*.mp3 above. docs/bakeoff-results.md is the tracked deliverable.
+scripts/bakeoff/output/
+
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

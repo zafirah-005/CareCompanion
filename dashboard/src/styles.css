@@ -1,0 +1,695 @@
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #5b6472;
+  --border: #d8dce2;
+  --accent: #2f6f4f;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --surface: #ffffff;
+  --page: #f5f6f8;
+  /* Alert severity palette (Phase 4 §4) — deliberately NOT --danger (that
+     token means form-validation errors elsewhere) and deliberately NOT a
+     single-family red→orange→yellow ramp: these are four distinct hues from
+     the Okabe-Ito colour-blind-safe palette. Every place severity is shown
+     also pairs the colour with a shape (severity-badge/alert-card below), so
+     the encoding survives grayscale and colour-vision deficiency. */
+  --severity-critical: #d55e00;
+  --severity-high: #cc79a7;
+  --severity-medium: #0072b2;
+  --severity-info: #009e73;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.step-hint {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.step-indicator button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.step-indicator button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.step-indicator button.current {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.step-indicator button.done {
+  color: var(--accent);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+
+.step-indicator button.current .step-number,
+.step-indicator button.done .step-number {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Step card */
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.step form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.step input,
+.step select {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.step input:disabled,
+.step select:disabled {
+  background: var(--page);
+  color: var(--muted);
+}
+
+.checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0;
+}
+
+legend {
+  padding: 0 0.4rem;
+  font-weight: 600;
+}
+
+.care-plan-section {
+  margin-bottom: 1.25rem;
+}
+
+.care-plan-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.care-plan-row:last-of-type {
+  border-bottom: none;
+}
+
+.saved-badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #e7f3ec;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.times-of-day {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.time-chip button {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.55rem 1rem;
+}
+
+.step-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.step-actions button[type="submit"],
+.step-actions button:last-child {
+  margin-left: auto;
+}
+
+button[type="submit"],
+.step-actions > button:last-child:not(.secondary) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Recap / review */
+.recap {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  row-gap: 0.4rem;
+  column-gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.recap dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.recap dd {
+  margin: 0;
+}
+
+.blocking-reasons {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--danger);
+}
+
+.ready-banner {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Consent */
+.consent-row {
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+
+.consent-row:last-of-type {
+  border-bottom: none;
+}
+
+.notice-text {
+  margin: 0.4rem 0 0 1.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Errors */
+.error-banner {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Dashboard (Phase 4) */
+.acting-as-picker {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.acting-as-picker label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.patient-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.patient-list th,
+.patient-list td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.patient-list tbody tr {
+  cursor: pointer;
+}
+
+.patient-list tbody tr:hover {
+  background: var(--page);
+}
+
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+}
+
+.progress-table th,
+.progress-table td {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* PR-01: trend colour, not just the number — same colour-blind-safe palette
+ * as the alert severities (never a new threshold, just labelling an
+ * already-computed delta; see dashboard/src/dashboard/progressTrend.ts). */
+.trend-declining {
+  color: var(--severity-critical);
+}
+
+.trend-improving {
+  color: var(--severity-info);
+}
+
+.trend-stable {
+  color: var(--muted);
+}
+
+.priority-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.priority-row {
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem 0.75rem 1.1rem;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.priority-row:hover {
+  background: var(--page);
+}
+
+.priority-reasons {
+  grid-column: 1 / -1;
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.priority-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.call-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.call-history > li {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+}
+
+.call-transcript {
+  margin: 0.5rem 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.symptom-timeline-row {
+  margin-bottom: 1.25rem;
+}
+
+.alerts-section {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.alert-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.alert-state {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.alert-events {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.alert-action-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.alert-action-form textarea {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.alert-action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.alert-closed-note {
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.6rem;
+}
+
+/* Severity: colour + shape together, never colour alone (survives grayscale
+   and colour-vision deficiency). The left-border width scales with severity
+   (4px critical down to 1px info); the leading glyph's FORM differs — filled
+   circle / filled square / outline circle / outline square — not just hue. */
+.alert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-style: solid;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.alert-card.severity-critical {
+  border-left-width: 4px;
+  border-left-color: var(--severity-critical);
+}
+
+.alert-card.severity-high {
+  border-left-width: 3px;
+  border-left-color: var(--severity-high);
+}
+
+.alert-card.severity-medium {
+  border-left-width: 2px;
+  border-left-color: var(--severity-medium);
+}
+
+.alert-card.severity-info {
+  border-left-width: 1px;
+  border-left-color: var(--severity-info);
+}
+
+.priority-row.severity-critical {
+  border-left-width: 4px;
+  border-left-color: var(--severity-critical);
+}
+
+.priority-row.severity-high {
+  border-left-width: 3px;
+  border-left-color: var(--severity-high);
+}
+
+.priority-row.severity-medium {
+  border-left-width: 2px;
+  border-left-color: var(--severity-medium);
+}
+
+.priority-row.severity-info {
+  border-left-width: 1px;
+  border-left-color: var(--severity-info);
+}
+
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--page);
+  white-space: nowrap;
+}
+
+.severity-badge::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* Critical: filled circle. */
+.severity-badge.severity-critical {
+  color: var(--severity-critical);
+}
+.severity-badge.severity-critical::before {
+  background: var(--severity-critical);
+  border-radius: 50%;
+}
+
+/* High: filled square. */
+.severity-badge.severity-high {
+  color: var(--severity-high);
+}
+.severity-badge.severity-high::before {
+  background: var(--severity-high);
+  border-radius: 0;
+}
+
+/* Medium: outline circle. */
+.severity-badge.severity-medium {
+  color: var(--severity-medium);
+}
+.severity-badge.severity-medium::before {
+  background: transparent;
+  border: 2px solid var(--severity-medium);
+  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+/* Info: outline square. */
+.severity-badge.severity-info {
+  color: var(--severity-info);
+}
+.severity-badge.severity-info::before {
+  background: transparent;
+  border: 2px solid var(--severity-info);
+  border-radius: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+/* Call this patient (dev-only calling) */
+.call-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.call-patient {
+  margin: 0;
+}
+
+button.call-button {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.call-result {
+  margin: 0;
+}
+
+.call-result ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+/* Recent calls: read back from the database, newest first */
+.recent-calls,
+.patient-alerts,
+.call-schedule {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.recent-calls h3,
+.patient-alerts h3,
+.call-schedule h3 {
+  margin: 0 0 0.5rem;
+}
+
+.recent-calls ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.recent-calls > ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recent-call-head {
+  margin: 0 0 0.25rem;
+}
+
+.alert-reason {
+  margin: 0.25rem 0;
+}
+
+.call-schedule-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}

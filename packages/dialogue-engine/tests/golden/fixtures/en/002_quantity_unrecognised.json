@@ -1,0 +1,8 @@
+{
+  "id": "en-quantity-002-out-of-vocabulary",
+  "function": "quantity",
+  "language": "en",
+  "utterance": "several",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'several' has no numeric value."
+}

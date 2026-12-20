@@ -1,0 +1,8 @@
+{
+  "id": "en-quantity-001-two",
+  "function": "quantity",
+  "language": "en",
+  "utterance": "two",
+  "expected": {"outcome": "value", "value": 2},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

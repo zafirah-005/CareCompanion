@@ -1,0 +1,8 @@
+{
+  "id": "en-time-004-out-of-vocabulary",
+  "function": "time_of_day",
+  "language": "en",
+  "utterance": "teatime",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'teatime' names no approved part of the day."
+}

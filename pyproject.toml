@@ -1,0 +1,133 @@
+[project]
+name = "care-companion"
+version = "0.1.0"
+description = "AI Care Companion — telephones discharged patients daily and alerts the care team on clinician-defined rules."
+requires-python = ">=3.12,<3.13"
+
+# The root is a workspace container, not an installable package.
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff — one lint + format config for every package.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["packages/*/src", "packages/*/tests"]
+# Only our Python is ours to lint and format. Markdown (CLAUDE.md, docs/) and the
+# reference SQL are authored deliberately and left untouched.
+extend-exclude = ["*.md", "db"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "TID",  # flake8-tidy-imports
+    "RUF",  # ruff-specific
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "care_api",
+    "scheduler",
+    "voice_runner",
+    "dialogue_engine",
+    "rules_engine",
+    "content_service",
+    "notifier",
+    "reporting",
+    "providers",
+]
+
+# ---------------------------------------------------------------------------
+# mypy — a strict-ish baseline for the whole repo, full strict for the two
+# packages on the layer-3 decision boundary (see CLAUDE.md).
+# Packages are resolved as installed editable modules after `uv sync`, so mypy
+# is invoked with `-p <module>` and needs no path config.
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_return_any = true
+# tests/ and Alembic's generated migration scripts are not type-checked.
+exclude = ['(^|/)(tests|migrations)/']
+
+[[tool.mypy.overrides]]
+module = [
+    "rules_engine",
+    "rules_engine.*",
+    "dialogue_engine",
+    "dialogue_engine.*",
+]
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_incomplete_defs = true
+disallow_untyped_decorators = true
+implicit_reexport = false
+strict_equality = true
+extra_checks = true
+
+# ---------------------------------------------------------------------------
+# pytest + coverage
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+addopts = "-ra --strict-markers --strict-config --import-mode=importlib --cov --cov-report=term-missing --cov-fail-under=100"
+markers = [
+    "guardrail: guardrail red-team probes (dosage fishing, diagnosis/prognosis requests, unauthorised-caller probing, prompt injection, no-approved-source questions) — zero failures permitted, see CLAUDE.md's Test gates #3.",
+]
+
+[tool.coverage.run]
+branch = true
+source = [
+    "care_api",
+    "scheduler",
+    "voice_runner",
+    "dialogue_engine",
+    "rules_engine",
+    "content_service",
+    "notifier",
+    "reporting",
+    "providers",
+]
+omit = [
+    # Alembic scaffolding: exercised end-to-end by tests/test_migration.py against
+    # a real database, not meaningfully unit-testable line by line.
+    "*/db/migrations/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+# CLAUDE.md test gate 1: rules-engine must hold 100% *branch* coverage.
+# The repo-wide gate starts at 100% because every package is still structure only.

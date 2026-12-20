@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_010",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "हा अखेरचा निरोप असणार आहे. हे 1 भाग संपवणे आहे आणि दुसरा नवीन 1 उघडणे आहे.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

@@ -1,0 +1,36 @@
+# Install once with:  uv run pre-commit install
+# Run against everything:  uv run pre-commit run --all-files
+default_language_version:
+  python: python3.12
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.5
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (strict on rules-engine and dialogue-engine)
+        entry: >
+          uv run mypy
+          -p care_api -p scheduler -p voice_runner -p dialogue_engine
+          -p rules_engine -p content_service -p notifier -p reporting
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]

@@ -1,0 +1,8 @@
+{
+  "id": "en-defer-008-unrelated-text",
+  "function": "defer_request",
+  "language": "en",
+  "utterance": "I already took it",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. Confirming the dose was taken must not be misread as a request to be reminded later."
+}

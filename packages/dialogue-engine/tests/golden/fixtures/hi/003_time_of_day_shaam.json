@@ -1,0 +1,8 @@
+{
+  "id": "hi-time-003-shaam",
+  "function": "time_of_day",
+  "language": "hi",
+  "utterance": "shaam",
+  "expected": {"outcome": "value", "value": "evening"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

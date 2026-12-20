@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_015",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

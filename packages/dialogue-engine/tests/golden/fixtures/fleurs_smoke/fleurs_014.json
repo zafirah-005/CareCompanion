@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_014",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "2 कोरड्या पावडर एकत्र फिरवा आणि नंतर स्वच्छ ओल्या हातांनी ते एका बॉलमध्ये पिळून घ्या.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

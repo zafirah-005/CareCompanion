@@ -1,0 +1,8 @@
+{
+  "id": "hi-defer-008-unrelated-text",
+  "function": "defer_request",
+  "language": "hi",
+  "utterance": "maine dawai le li",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'I took the medicine' must not be misread as a request to be reminded later."
+}

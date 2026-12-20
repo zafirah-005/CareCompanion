@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_007",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "हे सांगण्याची आवश्यकता नाही की, जर तुम्हाला रोमन भाषा येत असेल तर तुमच्यासाठी पोर्तुगीज शिकणे सोपे होईल.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_028",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

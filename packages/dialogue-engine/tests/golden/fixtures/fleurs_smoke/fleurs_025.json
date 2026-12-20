@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_025",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "इटलीच्या इतर शहरांमध्ये आणि जगात इतरत्र, विशेषतः पोलंडमध्ये, अशीच व्यवस्था करण्यात आली होती जी अनेक लोकांनी पाहिली.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

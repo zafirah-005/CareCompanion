@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_026",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "ते मारियाजवळील भागात बारीक आणि उंचवट्याच्या भागात जाड आहे.",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}

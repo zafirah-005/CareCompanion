@@ -1,0 +1,8 @@
+{
+  "id": "en-defer-007-remind-me-later",
+  "function": "defer_request",
+  "language": "en",
+  "utterance": "remind me later",
+  "expected": {"outcome": "value", "value": true},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

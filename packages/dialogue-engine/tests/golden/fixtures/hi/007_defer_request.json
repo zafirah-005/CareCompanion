@@ -1,0 +1,8 @@
+{
+  "id": "hi-defer-007-baad-mein",
+  "function": "defer_request",
+  "language": "hi",
+  "utterance": "baad mein",
+  "expected": {"outcome": "value", "value": true},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "hi-switch-005-to-english",
+  "function": "language_switch",
+  "language": "hi",
+  "utterance": "switch to english",
+  "expected": {"outcome": "switch", "value": "en"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

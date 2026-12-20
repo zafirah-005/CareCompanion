@@ -1,0 +1,8 @@
+{
+  "id": "mr-defer-007-nantar",
+  "function": "defer_request",
+  "language": "mr",
+  "utterance": "nantar",
+  "expected": {"outcome": "value", "value": true},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

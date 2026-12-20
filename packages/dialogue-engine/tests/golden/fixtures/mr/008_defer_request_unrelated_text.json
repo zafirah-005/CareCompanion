@@ -1,0 +1,8 @@
+{
+  "id": "mr-defer-008-unrelated-text",
+  "function": "defer_request",
+  "language": "mr",
+  "utterance": "aaj bara vatla",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'feeling fine today' must not be misread as a request to be reminded later."
+}

@@ -1,0 +1,76 @@
+[project]
+name = "bakeoff"
+version = "0.1.0"
+description = "Offline ASR speech-accuracy bake-off: degrade to telephony quality, transcribe, score WER."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.27",
+    "jiwer>=3.0",
+    "python-dotenv>=1.0",
+    "datasets>=3.0",
+    "soundfile>=0.12",
+    "providers",
+]
+
+[tool.uv.sources]
+# The ASR/carrier interfaces live in packages/providers (also used by
+# voice-runner). bakeoff stays outside the uv workspace on purpose (see
+# README.md) but still gets the same code via a local path dependency,
+# not a copy.
+providers = { path = "../../packages/providers", editable = true }
+
+[project.scripts]
+bakeoff = "bakeoff.cli:main"
+bakeoff-fetch-samples = "bakeoff.fetch_samples:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bakeoff"]
+
+# Standalone project — deliberately NOT a member of the root uv workspace (see
+# README.md). It needs its own dependencies (httpx, jiwer, datasets, soundfile)
+# that the deployed services never should, and it needs ffmpeg + real
+# credentials to run for real, so it is not wired into the main CI workflow.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_return_any = true
+exclude = ['(^|/)tests/']
+
+[[tool.mypy.overrides]]
+# Neither ships type stubs or a py.typed marker.
+module = ["soundfile", "datasets"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config --import-mode=importlib --cov=bakeoff --cov-report=term-missing --cov-fail-under=100"
+
+[tool.coverage.run]
+branch = true

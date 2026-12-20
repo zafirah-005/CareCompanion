@@ -1,0 +1,8 @@
+{
+  "id": "hi-switch-006-unrelated-text",
+  "function": "language_switch",
+  "language": "hi",
+  "utterance": "mujhe sar dard hai",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'I have a headache' must not be misread as a language-switch request."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "en-switch-006-same-language-not-reported",
+  "function": "language_switch",
+  "language": "en",
+  "utterance": "english",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. Naming the language already in use is not a switch worth reporting."
+}

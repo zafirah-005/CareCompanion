@@ -1,0 +1,8 @@
+{
+  "id": "en-time-003-afternoon",
+  "function": "time_of_day",
+  "language": "en",
+  "utterance": "afternoon",
+  "expected": {"outcome": "value", "value": "afternoon"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

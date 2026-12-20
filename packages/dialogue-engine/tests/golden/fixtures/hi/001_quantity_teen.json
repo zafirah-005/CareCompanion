@@ -1,0 +1,8 @@
+{
+  "id": "hi-quantity-001-teen",
+  "function": "quantity",
+  "language": "hi",
+  "utterance": "teen",
+  "expected": {"outcome": "value", "value": 3},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

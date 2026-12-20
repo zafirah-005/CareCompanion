@@ -1,0 +1,8 @@
+{
+  "id": "en-switch-005-to-marathi",
+  "function": "language_switch",
+  "language": "en",
+  "utterance": "marathi bola",
+  "expected": {"outcome": "switch", "value": "mr"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review."
+}

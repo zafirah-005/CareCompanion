@@ -1,0 +1,8 @@
+{
+  "id": "mr-time-004-out-of-vocabulary",
+  "function": "time_of_day",
+  "language": "mr",
+  "utterance": "kadhitari",
+  "expected": {"outcome": "not_understood"},
+  "note": "illustrative starter fixture — needs native-speaker/clinical review. 'sometime' names no part of the day — must never be guessed."
+}

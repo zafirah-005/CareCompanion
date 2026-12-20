@@ -1,0 +1,10 @@
+{
+  "id": "fleurs-smoke-fleurs_013",
+  "function": "out_of_domain_smoke",
+  "language": "mr",
+  "utterance": "याचा परिणाम म्हणून माशांच्या 2 प्रजाती विलुप्त झाल्या आहेत आणि  हम्पबॅक चब  सह इतर 2 विलुप्त प्राय झालेल्या आहेत",
+  "expected": {
+    "outcome": "not_understood"
+  },
+  "note": "FLEURS reference transcript (generic dictation, not domain content) from scripts/bakeoff/samples/mr, reused as text only to prove normalisation degrades gracefully on realistic Marathi text it was never designed to recognise."
+}
