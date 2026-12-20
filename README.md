@@ -63,19 +63,3 @@ SQLAlchemy models, the first Alembic migration, and why there are two `DATABASE_
    appointments
 3. **Make it act** (wk 12–15) — clinician rules, alerts, escalation to caregiver and care team
 4. **Make it visible** (wk 16–18) — dashboard, reports, and a 10-patient shadow pilot
-
-## Do this in week one
-
-Three things have external lead time and will block you later if you leave them:
-
-1. **The ASR bake-off.** Place real calls to a Marathi-speaking phone and measure word error
-   rate on telephony audio. This is the risk that decides whether the product works — quantify
-   it before building on top of it.
-2. **DLT/TRAI registration** for outbound calling.
-3. **Name the clinician** who will author the content library and sign the rule fixtures, and
-   get their time committed. This is the most common reason projects like this slip.
-
-## What Claude Code can't do for you
-
-Accounts and paperwork, placing real phone calls and listening to what comes back, and authoring
-the clinical content. It builds the machinery; your clinician supplies the medicine.
