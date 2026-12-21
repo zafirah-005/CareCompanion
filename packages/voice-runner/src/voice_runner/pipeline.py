@@ -15,6 +15,7 @@ from dataclasses import dataclass
 
 import aiohttp
 from pipecat.audio.vad.silero import SileroVADAnalyzer
+from pipecat.audio.vad.vad_analyzer import VADParams
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.worker import PipelineParams, PipelineWorker, ProcessorUnusablePolicy
 from pipecat.processors.audio.vad_processor import VADProcessor
@@ -34,6 +35,13 @@ from voice_runner import persistence
 from voice_runner.dialogue import DialogueGraphProcessor
 from voice_runner.extraction import HeuristicSlotExtractor
 from voice_runner.stt import SarvamSegmentedSTTService
+
+#: Seconds of silence before the patient is considered done speaking. Pipecat's
+#: default is 0.2 s, which on a phone line cuts a sentence at its first breath:
+#: the segmented STT then gets 1-2 word fragments (seen on a real call, where
+#: "three" arrived as separate "ते" / "अरे तीन" pieces) and each fragment burns a
+#: re-ask. 0.8 s trades ~0.6 s of extra turn latency for whole utterances.
+VAD_STOP_SECS = 0.8
 
 #: The demo/first-cut symptom set for the morning check-in, matching the two
 #: severity questions content_service.seed.symptoms actually ships
@@ -115,7 +123,7 @@ def build_pipeline(
         transport = LocalAudioTransport(
             LocalAudioTransportParams(audio_in_enabled=True, audio_out_enabled=True)
         )
-    vad = VADProcessor(vad_analyzer=SileroVADAnalyzer())
+    vad = VADProcessor(vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=VAD_STOP_SECS)))
     stt = SarvamSegmentedSTTService(provider=asr_provider, language=language.value)
     tts = SarvamHttpTTSService(
         api_key=sarvam_api_key,

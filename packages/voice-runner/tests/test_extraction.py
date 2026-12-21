@@ -117,9 +117,53 @@ def test_two_different_numbers_are_not_one_answer() -> None:
     assert result == Extracted(value="एक दोन")
 
 
-def test_a_number_inside_a_sentence_is_not_guessed_out_of_it() -> None:
-    result = _extract("मला शून्य वेदना", node=_SEVERITY_NODE, language=_MR)
-    assert result == Extracted(value="मला शून्य वेदना")
+def test_a_single_number_in_a_short_sentence_is_taken_on_a_severity_node() -> None:
+    # From a real call: speech recognition heard it right, the old parser refused.
+    assert _extract("अरे तीन रे गधे तीन", node=_SEVERITY_NODE, language=_MR) == Extracted(value=3)
+    assert _extract("मला शून्य वेदना", node=_SEVERITY_NODE, language=_MR) == Extracted(value=0)
+    assert _extract("it is about seven I think", node=_SEVERITY_NODE) == Extracted(value=7)
+
+
+def test_a_number_in_a_sentence_is_never_taken_on_a_free_text_or_yes_no_node() -> None:
+    text = "अरे तीन रे गधे तीन"
+    assert _extract(text, node=_TEXT_NODE) == Extracted(value=text)
+    assert _extract("I am fine five", node=_YES_NO_NODE) == Extracted(value="I am fine five")
+
+
+def test_sentence_numbers_are_refused_when_they_may_not_be_a_severity() -> None:
+    cases = [
+        "three days now",  # a duration
+        "तीन दिन से दर्द है",  # a duration (hi)
+        "7 out of 10",  # a fraction
+        "two times today",  # a frequency
+        "one two",  # two numbers
+        "एक दम ठीक",  # "एक" is also just a word: "perfectly fine"
+        "no one is here",  # "one" inside ordinary English
+        "i have been feeling this for a really long time now and it is five",  # a story
+    ]
+    for text in cases:
+        assert _extract(text, node=_SEVERITY_NODE, language=_MR) == Extracted(value=text), text
+
+
+def test_an_ambiguous_number_word_still_works_as_a_bare_answer() -> None:
+    assert _extract("एक", node=_SEVERITY_NODE, language=_MR) == Extracted(value=1)
+    assert _extract("one", node=_SEVERITY_NODE) == Extracted(value=1)
+
+
+def test_an_explicit_no_symptom_phrase_is_zero_on_a_severity_node() -> None:
+    # From a real call: "नहीं हो रही दिक्कत" = "no trouble" was recorded not_captured.
+    for text in ("नहीं हो रही दिक्कत।", "कोई दिक्कत नहीं", "no pain", "No problem.", "त्रास नाही"):
+        assert _extract(text, node=_SEVERITY_NODE, language=_MR) == Extracted(value=0), text
+
+
+def test_a_bare_no_is_not_a_zero_and_a_phrase_with_a_number_defers_to_the_number() -> None:
+    for text in ("नहीं", "नाही", "no", "not really"):
+        assert _extract(text, node=_SEVERITY_NODE, language=_MR) == Extracted(value=text), text
+    assert _extract("no pain but breathing is four", node=_SEVERITY_NODE) == Extracted(value=4)
+
+
+def test_the_symptom_absent_phrase_is_not_applied_off_a_numeric_node() -> None:
+    assert _extract("no pain", node=_TEXT_NODE) == Extracted(value="no pain")
 
 
 def test_english_number_word_with_trailing_punctuation_now_parses() -> None:

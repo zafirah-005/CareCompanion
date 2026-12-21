@@ -317,6 +317,17 @@ class HeuristicSlotExtractor:
         if number is not None:
             return Extracted(value=number)
 
+        # Natural speech on a numeric (severity-style) node: "अरे तीन रे गधे तीन",
+        # "मला शून्य वेदना", "no pain". Bounded and closed-vocabulary — see
+        # _parse_number_in_sentence / _is_symptom_absent. The node's own validator
+        # still decides whether the value is acceptable.
+        if _is_numeric_node(node):
+            number = _parse_number_in_sentence(lowered)
+            if number is None and _is_symptom_absent(lowered):
+                number = 0
+            if number is not None:
+                return Extracted(value=number)
+
         if _is_yes_no_node(node) and _is_yes(lowered, language=language):
             return Extracted(value=True)
 
@@ -342,6 +353,109 @@ def _parse_number_token(token: str) -> int | None:
     if token.isdecimal():
         return int(token)
     return _NUMBER_WORDS_EN.get(token, _NUMBER_WORDS_DEVANAGARI.get(token))
+
+
+#: A sentence longer than this is not "an answer with a little filler" — it is
+#: someone telling a story, and a number inside it is not safely theirs.
+_MAX_SENTENCE_TOKENS = 8
+
+#: Words that make a number in a sentence something other than a severity
+#: rating: a duration ("तीन दिन से"), a frequency ("दो बार") or a fraction
+#: ("7 out of 10"). Any of these blocks sentence-level extraction entirely.
+_QUANTITY_CONTEXT_WORDS = frozenset(
+    {
+        # en
+        "day", "days", "hour", "hours", "minute", "minutes", "week", "weeks",
+        "month", "months", "year", "years", "time", "times", "out", "of",
+        "since", "ago", "mg", "ml", "tablet", "tablets", "pill", "pills",
+        # hi / mr
+        "दिन", "दिवस", "दिवसांपासून", "दिनों", "घंटे", "घंटा", "तास", "मिनट", "मिनिट",
+        "हफ्ते", "हफ्ता", "आठवडे", "आठवडा", "महीने", "महिना", "महिने", "साल", "वर्ष",
+        "बार", "वेळा", "बजे", "वाजता", "में", "से", "पैकी", "मधून", "गोली", "गोळ्या",
+        "गोळी", "टैबलेट", "एमजी",
+    }
+)  # fmt: skip
+
+#: Number words that are also ordinary words ("एक दम ठीक" = "perfectly fine",
+#: "no one", "teen"). Fine as a bare answer, never lifted out of a sentence.
+_AMBIGUOUS_NUMBER_WORDS = frozenset(
+    {"एक", "दो", "नव", "एट", "फोर", "वन", "टू", "one", "ek", "teen", "छे", "don", "das"}
+)
+
+#: Short, explicit "no symptom" statements → severity 0. Deliberately NOT a bare
+#: "no"/"नहीं"/"नाही": "no" to "how bad is the pain, 0 to 10?" is ambiguous. Each
+#: entry is a token sequence that must appear contiguously. DRAFT vocabulary —
+#: a clinician/native speaker should review it before real use.
+_SYMPTOM_ABSENT_PHRASES: tuple[tuple[str, ...], ...] = (
+    # en
+    ("no", "pain"),
+    ("no", "problem"),
+    ("no", "problems"),
+    ("no", "trouble"),
+    ("no", "difficulty"),
+    ("no", "breathlessness"),
+    ("not", "at", "all"),
+    # hi
+    ("कोई", "दिक्कत", "नहीं"),
+    ("कोई", "तकलीफ", "नहीं"),
+    ("कोई", "परेशानी", "नहीं"),
+    ("कोई", "दर्द", "नहीं"),
+    ("दिक्कत", "नहीं"),
+    ("तकलीफ", "नहीं"),
+    ("परेशानी", "नहीं"),
+    ("दर्द", "नहीं"),
+    ("नहीं", "हो", "रही", "दिक्कत"),
+    ("नहीं", "हो", "रहा", "दर्द"),
+    ("नहीं", "हो", "रही", "तकलीफ"),
+    ("नहीं", "हो", "रही", "परेशानी"),
+    ("नहीं", "हो", "रहा", "है"),
+    ("नहीं", "हो", "रही", "है"),
+    # mr
+    ("काही", "त्रास", "नाही"),
+    ("त्रास", "नाही"),
+    ("वेदना", "नाही"),
+    ("दुखत", "नाही"),
+    ("काही", "दुखत", "नाही"),
+)
+
+
+def _is_numeric_node(node: Node) -> bool:
+    """True for a node whose validator accepts integers (severity scales) — never
+    for free text or yes/no, where a stray number must not become the answer."""
+    return any(isinstance(node.validator(probe), ValidationOk) for probe in range(11))
+
+
+def _parse_number_in_sentence(lowered: str) -> int | None:
+    """Exactly one distinct number in a SHORT utterance, ignoring filler words.
+
+    Refuses (→ None, so the turn is re-asked, never guessed) when: the sentence is
+    long; two different numbers appear; a duration/frequency/fraction word is
+    present; or the only number word is one that doubles as an ordinary word."""
+    tokens = _tokens(lowered)
+    if not tokens or len(tokens) > _MAX_SENTENCE_TOKENS:
+        return None
+    if any(t in _QUANTITY_CONTEXT_WORDS for t in tokens):
+        return None
+    found = [(t, _parse_number_token(t)) for t in tokens]
+    numbers = {value for _, value in found if value is not None}
+    if len(numbers) != 1:
+        return None
+    if any(value is not None and t in _AMBIGUOUS_NUMBER_WORDS for t, value in found):
+        return None
+    return numbers.pop()
+
+
+def _is_symptom_absent(lowered: str) -> bool:
+    tokens = tuple(_tokens(lowered))
+    if not tokens or len(tokens) > _MAX_SENTENCE_TOKENS:
+        return False
+    if any(_parse_number_token(t) is not None for t in tokens):
+        return False
+    return any(
+        tokens[i : i + len(phrase)] == phrase
+        for phrase in _SYMPTOM_ABSENT_PHRASES
+        for i in range(len(tokens) - len(phrase) + 1)
+    )
 
 
 def _is_yes_no_node(node: Node) -> bool:
