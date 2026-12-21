@@ -14,15 +14,11 @@ def test_healthz_ok(client: TestClient) -> None:
     assert response.json() == {"status": "ok"}
 
 
-def test_not_found_error_maps_to_404(
-    client: TestClient, actor_headers: dict[str, str]
-) -> None:
+def test_not_found_error_maps_to_404(client: TestClient, actor_headers: dict[str, str]) -> None:
     # activation-readiness now requires get_actor_context (RLS, DB-05) — a
     # missing header is a 422 (FastAPI validation), not the 404 this test is
     # about, so a real actor is required to reach the NotFoundError path.
-    response = client.get(
-        f"/programmes/{uuid.uuid4()}/activation-readiness", headers=actor_headers
-    )
+    response = client.get(f"/programmes/{uuid.uuid4()}/activation-readiness", headers=actor_headers)
     assert response.status_code == 404
     assert "not found" in response.json()["detail"]["message"]
 

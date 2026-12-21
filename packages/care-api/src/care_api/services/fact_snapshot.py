@@ -239,7 +239,9 @@ def _contact(session: Session, patient_id: uuid.UUID) -> ContactFact:
         .scalars()
         .all()
     )
-    return ContactFact(consecutive_failures=_count_consecutive_failures(dispositions))
+    # The query already excludes NULLs; this narrows the type for mypy only.
+    present = [disposition for disposition in dispositions if disposition is not None]
+    return ContactFact(consecutive_failures=_count_consecutive_failures(present))
 
 
 def _progress(session: Session, patient_id: uuid.UUID, *, now: datetime.datetime) -> ProgressFact:

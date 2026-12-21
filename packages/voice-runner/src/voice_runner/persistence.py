@@ -99,9 +99,7 @@ def record_turn(
     return turn
 
 
-def set_language_used(
-    session: Session, *, call_id: uuid.UUID, language: LanguageCode
-) -> None:
+def set_language_used(session: Session, *, call_id: uuid.UUID, language: LanguageCode) -> None:
     """The language the call is actually in. ``open_call_attempt`` records the
     patient's preferred language; the handshake or a mid-call switch can change
     it, and Recent calls shows this column, so keep it in step. Commits."""
@@ -233,9 +231,7 @@ def raise_call_alerts(session: Session, *, patient_id: uuid.UUID, call_id: uuid.
         session.commit()
     except Exception as exc:
         session.rollback()
-        _log.error(
-            "alert evaluation failed call_id=%s error=%s", call_id, type(exc).__name__
-        )
+        _log.error("alert evaluation failed call_id=%s error=%s", call_id, type(exc).__name__)
         return 0
     return len(raised)
 

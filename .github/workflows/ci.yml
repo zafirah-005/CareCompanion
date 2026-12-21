@@ -45,6 +45,11 @@ jobs:
       - name: Pin Python
         run: uv python install 3.12
 
+      # pyaudio (pulled in by Pipecat's local-audio extra) ships Windows wheels only;
+      # on Linux uv builds it from source, which needs the PortAudio headers.
+      - name: System libraries for pyaudio
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends portaudio19-dev
+
       - name: Sync workspace
         run: uv sync --all-packages --frozen
 

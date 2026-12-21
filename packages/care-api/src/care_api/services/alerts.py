@@ -278,5 +278,3 @@ def _add_event(
     session.add(event)
     session.flush()
     return event
-
-

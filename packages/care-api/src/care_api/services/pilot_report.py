@@ -156,9 +156,7 @@ def _alert_notification_latency(
     session: Session, *, start: datetime.datetime, end: datetime.datetime
 ) -> list[SeverityLatencyRead]:
     alerts = (
-        session.execute(
-            select(Alert).where(Alert.created_at >= start, Alert.created_at <= end)
-        )
+        session.execute(select(Alert).where(Alert.created_at >= start, Alert.created_at <= end))
         .scalars()
         .all()
     )
@@ -227,9 +225,7 @@ def _has_active_consented_caregiver_summary(session: Session, patient_id: uuid.U
     caregivers = (
         session.execute(select(Caregiver).where(Caregiver.patient_id == patient_id)).scalars().all()
     )
-    return any(
-        set(c.authorised_categories) & set(_DAILY_SUMMARY_CATEGORIES) for c in caregivers
-    )
+    return any(set(c.authorised_categories) & set(_DAILY_SUMMARY_CATEGORIES) for c in caregivers)
 
 
 def _caregiver_summary_coverage(

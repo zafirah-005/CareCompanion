@@ -305,9 +305,7 @@ class CallService:
         finally:
             if stream_started.is_set():
                 # Whatever ended the call, answers it saved get their alerts.
-                persistence.raise_call_alerts(
-                    session, patient_id=call.patient_id, call_id=call.id
-                )
+                persistence.raise_call_alerts(session, patient_id=call.patient_id, call_id=call.id)
             self._registry.remove(binding)
             self._active.pop(call.patient_id, None)
             persistence.close_call_attempt(session, call)
