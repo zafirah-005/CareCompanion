@@ -69,7 +69,12 @@ def rule_version_id(db_session: Session, actor_user_id: uuid.UUID) -> uuid.UUID:
         RuleVersionCreate(
             rule_key="breathlessness-worsening",
             scope_kind=RuleScopeKind.GLOBAL,
-            condition={"fact": "symptoms.breathlessness.trend", "op": "eq", "value": "worsened"},
+            condition={
+                "kind": "comparison",
+                "fact": "symptoms.breathlessness.trend",
+                "op": "eq",
+                "value": "worsened",
+            },
             severity=AlertSeverity.HIGH,
             sla_minutes=30,
             pathway=["caregiver"],
