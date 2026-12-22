@@ -32,6 +32,9 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://care_app:care_app@localhost:5432/care_companion
       DATABASE_URL_MIGRATIONS: postgresql+psycopg://care:care@localhost:5432/care_companion
+      # care_system (BYPASSRLS) is created by migration 0005; many tests need it, and
+      # without it they skip, which also drops coverage below the 100% gate.
+      DATABASE_URL_SYSTEM: postgresql+psycopg://care_system:care_system@localhost:5432/care_companion
 
     steps:
       - uses: actions/checkout@v4
