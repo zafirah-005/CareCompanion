@@ -48,6 +48,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from care_api.db.enums import LanguageCode
@@ -154,6 +155,12 @@ def patient_id(db_session: Session, migrated_db: str) -> uuid.UUID:
     facility = Facility(name="Test Clinic")
     db_session.add(facility)
     db_session.flush()
+    # DB-05: row-level security (migration 0005) rejects a patient insert from the
+    # care_app role until the facility context is set, as production does per request.
+    db_session.execute(
+        text("SELECT set_config('app.current_facility_id', :fid, true)"),
+        {"fid": str(facility.id)},
+    )
     patient = Patient(
         facility_id=facility.id,
         full_name="Asha Patil",
